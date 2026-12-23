@@ -3,7 +3,7 @@
 三步，任何一步不一致就以退出码 1 结束：
 1. 重放：按 README 的命令在临时目录里重新生成合成车队和四个活动的输出，逐字节和 data/、out/ 比对。
 2. README 数字：从已提交的 CSV / JSON 重新算出 README 首屏和结果表里的每个数字，确认 README 里写的就是这些数。
-3. 测试数量：用 pytest --collect-only 数用例，和 README 里写的数量比对。
+3. 测试数量：用 pytest --collect-only 数用例，和两份 README、02 设计文档里写的数量比对。
 
 只用标准库（第 3 步需要已安装 pytest；secure_update 的计数需要 cryptography）。
 """
@@ -199,10 +199,13 @@ def check_test_counts(root: Path = ROOT) -> list[str]:
     total = sum(counts.values())
     text = (root / "README.md").read_text(encoding="utf-8")
     su_text = (root / "secure_update/README.md").read_text(encoding="utf-8")
+    design = "02_升级活动规划设计.md"
+    design_text = (root / design).read_text(encoding="utf-8")
     want = [(text, f"当前 {total} passed（主项目 {sum(main.values())} + secure_update {su}）", "README.md"),
             (text, f"{sum(main.values())} 个 pytest 用例", "README.md"),
             (text, f"{su} 个测试用例", "README.md"),
-            (su_text, f"# {total} passed（主项目 {sum(main.values())} 个 + 本目录 {su} 个）", "secure_update/README.md")]
+            (su_text, f"# {total} passed（主项目 {sum(main.values())} 个 + 本目录 {su} 个）", "secure_update/README.md"),
+            (design_text, f"{total} passed，其中主项目 {sum(main.values())} 个，`secure_update/` {su} 个", design)]
     for f, n in main.items():
         want.append((text, f"`{Path(f).name}` {n} 个", "README.md"))
     return [f"{path}: 找不到「{s}」（按 pytest --collect-only 计数）" for t, s, path in want if s not in t]

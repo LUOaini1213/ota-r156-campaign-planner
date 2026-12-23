@@ -6,7 +6,7 @@
 - **Built:** a checklist of 77 requirements from UN R156 / GB 44496 (with R155 links), 27 controls traced to clauses, an 8-threat TARA, and a stdlib Python campaign planner that runs staged rollouts with PASS / HOLD / HALT gates and 7 kinds of injected fault on a 5,287-vehicle synthetic fleet.
 - **Found (synthetic data, seed 7):** the baseline campaign completes with 2,889 installs at 99.69% success; a hardware-incompatible variant is halted after 13/167 pilot rollbacks; 512 injected fault events all end in a safe, recorded state; a bad signature in wave 2 halts the campaign.
 - **Vehicle side:** an Uptane-inspired client with real Ed25519 signing and A/B slots rejects all 14 attacks and survives all 249 power-cut cases in tests.
-- **Limits:** the fleet is synthetic and represents no carmaker's data; probabilities, thresholds and TARA scores are assumptions; several regulation dates and the JPJ fleet figure are unverified; not a conformance implementation (no HSM, TLS or diagnostics security). Every number above is recomputed from committed files by `python tools/check_results.py --check` in CI.
+- **Limits:** the fleet is synthetic and represents no carmaker's data; probabilities, thresholds and TARA scores are assumptions; several regulation dates and the JPJ fleet figure are unverified; not a conformance implementation (no HSM, TLS or diagnostics security). The counts and results above are recomputed from committed files or by rerunning the demo in `python tools/check_results.py --check` in CI.
 
 个人项目（2026-10），使用 AI 工具辅助完成。练习的工作内容：梳理海外项目的 OTA 需求、策划 OTA 升级活动、保证交付材料合规。
 
